@@ -71,8 +71,7 @@ export function NotificationSidebar({
     return (
         <>
             {/* Not a heading: the list pane owns the "Inbox" heading. */}
-            {/* The left pad clears the floating "Expand sidebar" button when the main sidebar is hidden. */}
-            <div data-testid="rail-title" style={{ ...sideTitle, padding: '16px 16px 10px calc(16px + var(--nav-inset, 0px))' }}>Inbox</div>
+            <div data-testid="rail-title" style={{ ...sideTitle, padding: '16px 16px 10px' }}>Inbox</div>
 
             <nav aria-label="Inbox filters" style={{ padding: '0 8px', display: 'flex', flexDirection: 'column', gap: 1 }}>
                 {FILTERS.map((f) => {

@@ -210,8 +210,7 @@ describe('ReleaseDetailPage', () => {
         const h1 = screen.getByRole('heading', { name: 'v1.1' });
         expect(h1.style.fontFamily).toBe('var(--font-display)');
         expect(h1.querySelector('.hl')).not.toBeNull();
-        // The frame's left pad clears the floating "Expand sidebar" button when the sidebar is hidden.
-        expect((h1.closest('[style*="nav-inset"]') as HTMLElement).style.padding).toBe('26px 30px 80px calc(30px + var(--nav-inset, 0px))');
+        expect((h1.closest('[style*="80px"]') as HTMLElement).style.padding).toBe('26px 30px 80px');
         expect(screen.getByRole('button', { name: 'Edit description' }).className).toContain('hover:text-fg');
         expect(screen.getByRole('button', { name: 'Mark shipped' }).className).toContain('bg-fg');
         expect(screen.getByRole('button', { name: 'Delete' }).className).toContain('hover:text-red');
@@ -233,10 +232,10 @@ describe('ReleaseDetailPage', () => {
         expect(screen.getByLabelText('Target date').className).toContain('focus:border-fg');
     });
 
-    it('v2: "Release not found." clears the floating Expand-sidebar button', () => {
+    it('v2: "Release not found." is padded as the page', () => {
         detail = undefined as unknown as ReleaseDetail;
         renderPage();
-        expect(screen.getByText('Release not found.').style.padding).toBe('28px 28px 28px calc(28px + var(--nav-inset, 0px))');
+        expect(screen.getByText('Release not found.').style.padding).toBe('28px');
     });
 
     function renderWithConfirm() {

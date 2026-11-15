@@ -3,9 +3,9 @@ import { describe, expect, it } from 'vitest';
 import { PageHeader } from './PageHeader';
 
 describe('PageHeader', () => {
-    it('pads its left edge by --nav-inset so the collapsed-sidebar button never covers the title', () => {
+    it('pads both sides by the mockup\'s 26px, which the edge tab fits inside', () => {
         const { container } = render(<PageHeader title="X" />);
-        expect((container.querySelector('header') as HTMLElement).style.padding).toBe('0 20px 0 calc(24px + var(--nav-inset, 0px))');
+        expect((container.querySelector('header') as HTMLElement).style.padding).toBe('0px 26px');
     });
     it('keeps the tighter spacing of the Workspace mockup and may shrink inside its row', () => {
         const { container } = render(<PageHeader title="X" />);

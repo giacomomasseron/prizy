@@ -30,8 +30,8 @@ const STATUS_COLOR: Record<IssueStatus, string> = {
 const STATUS_ORDER: IssueStatus[] = ['backlog', 'todo', 'in_progress', 'in_review', 'done', 'cancelled'];
 
 const sectionHeader: CSSProperties = { ...sectionTitle(17), marginBottom: 12 };
-/** Detail-page frame; the left pad clears the floating "Expand sidebar" button when the sidebar is hidden. */
-const frame: CSSProperties = { padding: '26px 30px 80px calc(30px + var(--nav-inset, 0px))', maxWidth: 960, boxSizing: 'border-box' };
+/** Detail-page frame. */
+const frame: CSSProperties = { padding: '26px 30px 80px', maxWidth: 960, boxSizing: 'border-box' };
 /** "Edit" affordances: quiet text buttons whose colour lives in classes. */
 const editBtn: CSSProperties = { border: 'none', background: 'none', cursor: 'pointer', fontSize: 13, fontWeight: 600, padding: 2, fontFamily: 'inherit', flexShrink: 0 };
 const EDIT_BTN_CLASSES = 'text-fg3 hover:text-fg';
@@ -67,10 +67,10 @@ export default function ReleaseDetailPage() {
     useEffect(() => () => { if (copiedTimer.current) clearTimeout(copiedTimer.current); }, []);
 
     if (releaseQ.isLoading) {
-        return <p style={{ margin: 0, padding: '28px 28px 28px calc(28px + var(--nav-inset, 0px))', fontSize: 14, color: 'var(--fg3)' }}>Loading…</p>;
+        return <p style={{ margin: 0, padding: 28, fontSize: 14, color: 'var(--fg3)' }}>Loading…</p>;
     }
     if (releaseQ.isError || !releaseQ.data) {
-        return <p style={{ margin: 0, padding: '28px 28px 28px calc(28px + var(--nav-inset, 0px))', fontSize: 14, color: 'var(--fg3)' }}>Release not found.</p>;
+        return <p style={{ margin: 0, padding: 28, fontSize: 14, color: 'var(--fg3)' }}>Release not found.</p>;
     }
 
     const release = releaseQ.data;

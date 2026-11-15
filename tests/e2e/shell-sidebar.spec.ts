@@ -35,15 +35,15 @@ test.describe('shell sidebar redesign', () => {
         await expect(page).toHaveURL(/\/teams\/[0-9a-f-]+\/cycles/);
         await expect(page.getByRole('heading', { name: 'Cycles' })).toBeVisible();
 
-        // Collapse the sidebar → persists across reload
-        await page.getByRole('button', { name: 'Collapse sidebar' }).click();
+        // Hide the sidebar → persists across reload
+        await page.getByRole('button', { name: 'Hide sidebar' }).click();
         await expect(yourWork).toHaveCount(0);
-        await expect(page.getByRole('button', { name: 'Expand sidebar' })).toBeVisible();
+        await expect(page.getByRole('button', { name: 'Show sidebar' })).toBeVisible();
         await page.reload();
         await expect(yourWork).toHaveCount(0);
 
         // Re-open
-        await page.getByRole('button', { name: 'Expand sidebar' }).click();
+        await page.getByRole('button', { name: 'Show sidebar' }).click();
         await expect(yourWork).toBeVisible();
     });
 });

@@ -10,8 +10,8 @@ import { DANGER_PILL_CLASSES, pillBtn } from '../settings/settingsStyles';
 import { useDeleteCycle, useCycles, useTeams } from './hooks';
 import { useConfirm } from '../../components/ui/ConfirmProvider';
 
-/** Detail-page frame; the left pad clears the floating "Expand sidebar" button when the sidebar is hidden. */
-const frame: CSSProperties = { padding: '26px 30px 80px calc(30px + var(--nav-inset, 0px))', maxWidth: 960, boxSizing: 'border-box' };
+/** Detail-page frame. */
+const frame: CSSProperties = { padding: '26px 30px 80px', maxWidth: 960, boxSizing: 'border-box' };
 
 export default function TeamDetailPage() {
     const { id = '' } = useParams();

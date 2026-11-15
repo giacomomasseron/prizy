@@ -31,9 +31,9 @@ describe('SupportRail', () => {
     });
 });
 
-describe('G3c: SupportRail inset', () => {
-    it('G3c: the top padding leaves room for the floating expand button', () => {
+describe('SupportRail padding', () => {
+    it('pads its top by 12px (nothing floats over it any more)', () => {
         const { container } = render(<MemoryRouter><SupportRail><span /></SupportRail></MemoryRouter>);
-        expect((container.firstElementChild as HTMLElement).style.paddingTop).toBe('calc(12px + var(--nav-inset, 0px))');
+        expect((container.firstElementChild as HTMLElement).style.paddingTop).toBe('12px');
     });
 });

@@ -19,17 +19,16 @@ export default function ProjectWorkspace() {
     const location = useLocation();
     const p = project.data;
 
-    const notFound = <p style={{ margin: 0, padding: '24px 34px 24px calc(34px + var(--nav-inset, 0px))', fontSize: 15, color: 'var(--fg2)' }}>Project not found.</p>;
+    const notFound = <p style={{ margin: 0, padding: '24px 34px', fontSize: 15, color: 'var(--fg2)' }}>Project not found.</p>;
     // A 404 is "not found", not a load failure; any other error gets QueryState's retryable alert.
     if (project.isError && project.error instanceof ApiError && project.error.status === 404) return notFound;
 
     return (
-        <QueryState query={project} what="this project" frame={{ padding: '24px 34px 24px calc(34px + var(--nav-inset, 0px))' }}>
+        <QueryState query={project} what="this project" frame={{ padding: '24px 34px' }}>
             {!p ? notFound : (
             <>
-                {/* Top bar: breadcrumb (never headings). The left padding clears the floating
-                    Expand-sidebar button when the sidebar is collapsed (--nav-inset on <main>). */}
-                <div style={{ height: 64, flexShrink: 0, display: 'flex', alignItems: 'center', gap: 10, padding: '0 34px 0 calc(34px + var(--nav-inset, 0px))' }}>
+                {/* Top bar: breadcrumb (never headings). */}
+                <div style={{ height: 64, flexShrink: 0, display: 'flex', alignItems: 'center', gap: 10, padding: '0 34px' }}>
                     <Link to="/projects" className="text-fg2 hover:text-fg hover:bg-hover" style={{ fontSize: 14, fontWeight: 600, padding: '5px 10px', borderRadius: 'var(--radius-pill)', textDecoration: 'none' }}>
                         Projects
                     </Link>

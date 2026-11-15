@@ -166,9 +166,9 @@ describe('NotificationSidebar', () => {
         expect(screen.getByRole('link', { name: /Back to Issues/ }).className).toContain('hover:bg-hover');
     });
 
-    it('v2: the rail title clears the floating Expand-sidebar button when the sidebar is hidden', () => {
+    it('v2: the rail title is padded evenly (nothing floats over it any more)', () => {
         wrap();
-        expect(screen.getByTestId('rail-title').style.padding).toBe('16px 16px 10px calc(16px + var(--nav-inset, 0px))');
+        expect(screen.getByTestId('rail-title').style.padding).toBe('16px 16px 10px');
     });
 
     it('G3b: the selected filter says it is pressed', () => {

@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { canDevelop as canDevelopFor, canUseTracker, trackerEnabled } from '../../auth/capabilities';
 import { useMe } from '../../auth/useAuth';
-import { MyProjects, MyTeams, NAV_COLUMN, NavIcon, type NavIconName, RED_BADGE, ROW, ROW_HOVER, SUB_ROW } from '../../components/SidebarNav';
+import { HideSidebarButton, MyProjects, MyTeams, NAV_COLUMN, NavIcon, type NavIconName, RED_BADGE, ROW, ROW_HOVER, SUB_ROW } from '../../components/SidebarNav';
 import { BrandMark } from '../../components/ui/BrandMark';
 import { ThemeToggle } from '../../components/ui/ThemeToggle';
 import { UserMenu } from '../../components/UserMenu';
@@ -25,9 +25,6 @@ function Row({ to, icon, label, children, ...rest }: { to: string; icon: NavIcon
         </Link>
     );
 }
-
-/** The « button's id: AppLayout puts the focus back on it when the Menu pill brings the bar back. */
-export const HIDE_ID = 'today-sidebar-hide';
 
 /**
  * Today's own left bar (the Today v2 design): the workspace card, which opens its settings; Today with the plan count,
@@ -56,17 +53,7 @@ export function TodaySidebar({ onHide }: { onHide: () => void }) {
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '0 6px 18px' }}>
                 <BrandMark />
                 <span style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 21, letterSpacing: '-.03em' }}>Prizy</span>
-                <button
-                    type="button"
-                    id={HIDE_ID}
-                    aria-label="Hide sidebar"
-                    title="Hide sidebar ( [ )"
-                    onClick={onHide}
-                    className="bg-transparent text-fg3 hover:bg-hover hover:text-fg"
-                    style={{ marginLeft: 'auto', width: 30, height: 30, borderRadius: '50%', border: 'none', cursor: 'pointer', fontSize: 16, fontWeight: 700, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', padding: 0, fontFamily: 'inherit' }}
-                >
-                    «
-                </button>
+                <HideSidebarButton onHide={onHide} />
             </div>
 
             {workspace.data && (
