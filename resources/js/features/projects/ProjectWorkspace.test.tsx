@@ -32,12 +32,12 @@ describe('ProjectWorkspace', () => {
         renderWorkspace('/projects/p1', false);
         expect(await screen.findByText('Project not found.')).toBeInTheDocument();
     });
-    it('v2: a 64px top bar whose left padding clears the collapsed-sidebar button; content left-aligned', async () => {
+    it('v2: a 64px top bar; content left-aligned', async () => {
         renderWorkspace('/projects/p1/issues');
         await screen.findByText('ISSUES VIEW');
         const bar = screen.getByRole('link', { name: 'Projects' }).parentElement as HTMLElement;
         expect(bar.style.height).toBe('64px');
-        expect(bar.style.padding).toContain('var(--nav-inset, 0px)');
+        expect(bar.style.padding).toBe('0px 34px');
         const content = screen.getByText('ISSUES VIEW').parentElement as HTMLElement;
         expect(content.style.maxWidth).toBe('1120px');
         expect(content.style.margin).toBe('');
@@ -48,10 +48,10 @@ describe('ProjectWorkspace', () => {
         expect(screen.queryByRole('heading')).toBeNull();
     });
 
-    it('v2: the not-found message clears the collapsed-sidebar button', async () => {
+    it('v2: the not-found message is padded as the page', async () => {
         renderWorkspace('/projects/p1', false);
         const msg = await screen.findByText('Project not found.');
-        expect(msg.style.padding).toContain('var(--nav-inset, 0px)');
+        expect(msg.style.padding).toBe('24px 34px');
     });
 
     it('v2: a long project name in the breadcrumb truncates with an ellipsis', async () => {

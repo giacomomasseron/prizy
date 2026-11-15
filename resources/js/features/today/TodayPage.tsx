@@ -10,7 +10,8 @@ import { headline, linkStarters } from './planText';
 import { SuggestionsSection } from './SuggestionsSection';
 import { TodoCard } from './TodoCard';
 
-const GUTTER = 'clamp(16px, 4vw, 44px)';
+/** The design's 26px, which the sidebar's edge tab (22px) fits inside; less on a narrow screen. */
+const GUTTER = 'clamp(16px, 4vw, 26px)';
 
 /**
  * Today (P7-B, the Today v2 design): the tracker user's home. The date, a greeting on the highlighter, the headline
@@ -26,8 +27,8 @@ export default function TodayPage() {
     const starters = linkStarters(plan.data?.items ?? [], suggestions.data ?? []);
 
     return (
-        // Full width, as the design; while the sidebar is hidden the top also clears its Menu button (--nav-inset).
-        <div style={{ paddingTop: 'calc(44px + var(--nav-inset, 0px))', paddingBottom: 70, paddingLeft: GUTTER, paddingRight: GUTTER }}>
+        // Full width, as the design.
+        <div style={{ paddingTop: 44, paddingBottom: 70, paddingLeft: GUTTER, paddingRight: GUTTER }}>
             <header style={{ display: 'flex', alignItems: 'flex-end', gap: 32, flexWrap: 'wrap', marginBottom: 40 }}>
                 <div style={{ flex: '1 1 420px', minWidth: 0 }}>
                     <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--fg3)' }}>{todayLabel(now)}</div>

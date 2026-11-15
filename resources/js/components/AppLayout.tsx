@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Outlet, useMatch } from 'react-router-dom';
 import { useRealtimeNotifications } from '../features/notifications/useRealtime';
 import CommandPalette from '../features/search/CommandPalette';
@@ -6,9 +6,9 @@ import { useIssueDrawers } from '../features/issues/useIssueDrawers';
 import { PeekDrawer } from '../features/issues/PeekDrawer';
 import { CreateIssueDrawer } from '../features/issues/CreateIssueDrawer';
 import { ProjectSidebar } from '../features/projects/ProjectSidebar';
-import { HIDE_ID, TodaySidebar } from '../features/today/TodaySidebar';
+import { TodaySidebar } from '../features/today/TodaySidebar';
 import { GlobalSidebar } from './GlobalSidebar';
-import { BrandMark } from './ui/BrandMark';
+import { HIDE_ID } from './SidebarNav';
 import { useFontScale } from '../lib/fontScale';
 import { useMe } from '../auth/useAuth';
 import { canDevelop as canDevelopFor } from '../auth/capabilities';
@@ -51,20 +51,21 @@ export default function AppLayout() {
     }, [peekId, createOpen, openCreate, canDevelop]);
 
     const projectMatch = useMatch('/projects/:id/*');
-    // Today has its own left bar (the Today v2 design), with a Menu » pill when hidden and `[` to toggle it.
+    // Today has its own left bar (the Today v2 design).
     const onToday = useMatch('/today') !== null;
-    const pillRef = useRef<HTMLButtonElement>(null);
-    // « hands the focus to the Menu pill, and the pill hands it back to «, so it never drops to the page.
-    const focusAfter = useRef<'pill' | 'hide' | null>(null);
+    const tabRef = useRef<HTMLButtonElement>(null);
+    // « hands the focus to the edge tab, and the tab hands it back to «, so it never drops to the page.
+    const focusAfter = useRef<'tab' | 'hide' | null>(null);
     useEffect(() => {
         const target = focusAfter.current;
         focusAfter.current = null;
-        if (target === 'pill') pillRef.current?.focus();
+        if (target === 'tab') tabRef.current?.focus();
         if (target === 'hide') document.getElementById(HIDE_ID)?.focus();
     }, [navHidden]);
+    const hide = useCallback(() => { focusAfter.current = 'tab'; collapse(); }, [collapse]);
 
+    // [ hides the bar and brings it back, on every page.
     useEffect(() => {
-        if (!onToday) return;
         function onKey(e: KeyboardEvent) {
             if (e.key !== '[' || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
             const el = document.activeElement;
@@ -77,7 +78,7 @@ export default function AppLayout() {
         }
         window.addEventListener('keydown', onKey);
         return () => window.removeEventListener('keydown', onKey);
-    }, [onToday, collapse, peekId, createOpen]);
+    }, [collapse, peekId, createOpen]);
 
     return (
         <div style={{ display: 'flex', height: '100vh', overflow: 'hidden', position: 'relative' }} className="bg-bg text-fg">
@@ -97,57 +98,32 @@ export default function AppLayout() {
                     }}
                 >
                     {projectMatch ? <ProjectSidebar projectId={projectMatch.params.id!} />
-                        : onToday ? <TodaySidebar onHide={() => { focusAfter.current = 'pill'; collapse(); }} />
-                            : <GlobalSidebar onCollapse={collapse} />}
+                        : onToday ? <TodaySidebar onHide={hide} />
+                            : <GlobalSidebar onCollapse={hide} />}
                 </aside>
             )}
-            {navHidden && onToday && (
+            {/* The bar is hidden: a tab half-way down the left edge brings it back. Width and colours are classes,
+                so hovering widens it and turns it to ink. */}
+            {navHidden && (
                 <button
-                    ref={pillRef}
+                    ref={tabRef}
                     type="button"
-                    aria-label="Menu, show sidebar"
+                    aria-label="Show sidebar"
                     title="Show sidebar ( [ )"
                     onClick={() => { focusAfter.current = 'hide'; collapse(); }}
-                    className="border-border2 hover:border-fg"
+                    className="w-[22px] hover:w-[30px] bg-bg2 hover:bg-fg text-fg2 hover:text-bg border-border2 hover:border-fg"
                     style={{
-                        position: 'absolute', top: 14, left: 14, zIndex: 40, display: 'inline-flex', alignItems: 'center', gap: 8,
-                        padding: '7px 14px 7px 8px', borderRadius: 'var(--radius-pill)', borderWidth: 'var(--line)', borderStyle: 'solid',
-                        background: 'var(--panel)', color: 'var(--fg)', cursor: 'pointer', fontSize: 13.5, fontWeight: 700, fontFamily: 'inherit',
+                        position: 'fixed', left: 0, top: '50%', transform: 'translateY(-50%)', zIndex: 20, height: 72, padding: 0,
+                        borderStyle: 'solid', borderWidth: 'var(--line)', borderLeftWidth: 0, borderRadius: '0 14px 14px 0',
+                        cursor: 'pointer', fontSize: 14, fontWeight: 800, fontFamily: 'inherit', display: 'flex', alignItems: 'center', justifyContent: 'center',
                     }}
                 >
-                    <BrandMark size={24} />Menu »
-                </button>
-            )}
-            {navHidden && !onToday && (
-                <button
-                    type="button"
-                    aria-label="Expand sidebar"
-                    title="Expand sidebar"
-                    onClick={collapse}
-                    style={{
-                        position: 'absolute',
-                        top: 10,
-                        left: 10,
-                        zIndex: 40,
-                        borderWidth: 'var(--line)',
-                        borderStyle: 'solid',
-                        background: 'var(--panel)',
-                        color: 'var(--fg2)',
-                        width: 34,
-                        height: 34,
-                        borderRadius: '50%',
-                        cursor: 'pointer',
-                        fontSize: 16,
-                    }}
-                    className="border-border2 hover:border-fg"
-                >
-                    ◧
+                    <span aria-hidden="true">›</span>
                 </button>
             )}
 
-            {/* ── Main content (zoom = user text-size preference from the toolbar).
-                 --nav-inset lets page headers clear the floating Expand-sidebar button. ── */}
-            <main style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0, background: 'var(--bg)', overflow: 'auto', zoom: scale, '--nav-inset': navHidden ? '48px' : '0px' } as CSSProperties}>
+            {/* ── Main content (zoom = user text-size preference from the toolbar). ── */}
+            <main style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0, background: 'var(--bg)', overflow: 'auto', zoom: scale }}>
                 <Outlet />
             </main>
 

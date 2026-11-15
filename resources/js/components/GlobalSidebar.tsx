@@ -8,7 +8,7 @@ import { useMyProjects } from '../features/projects/hooks';
 import { useTeams } from '../features/teams/hooks';
 import { usePlan } from '../features/today/planHooks';
 import { SidebarFooter } from './SidebarFooter';
-import { Caret, COUNT_PILL, MyProjects, MyTeams, NAV_COLUMN, NavIcon, type NavIconName, RED_BADGE, rowClass, rowStyle, useFolded } from './SidebarNav';
+import { Caret, COUNT_PILL, HideSidebarButton, MyProjects, MyTeams, NAV_COLUMN, NavIcon, type NavIconName, RED_BADGE, rowClass, rowStyle, useFolded } from './SidebarNav';
 import { BrandMark } from './ui/BrandMark';
 import { Kbd } from './ui/Kbd';
 import { hiBadge, sectionBtn, tagBadge } from './sidebarStyles';
@@ -64,7 +64,7 @@ export function GlobalSidebar({ onCollapse }: { onCollapse: () => void }) {
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '0 12px 18px' }}>
                 <BrandMark />
                 <span style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 21, letterSpacing: '-.03em' }}>Prizy</span>
-                <button type="button" title="Collapse sidebar" aria-label="Collapse sidebar" onClick={onCollapse} style={{ marginLeft: 'auto', border: 'none', color: 'var(--fg2)', width: 30, height: 30, borderRadius: '50%', cursor: 'pointer', fontSize: 15 }} className="bg-transparent hover:bg-hover">◧</button>
+                <HideSidebarButton onHide={onCollapse} />
                 <button type="button" title="Search (⌘K)" aria-label="Search" onClick={openSearch} style={{ border: 'none', color: 'var(--fg2)', width: 30, height: 30, borderRadius: '50%', cursor: 'pointer', fontSize: 16 }} className="bg-transparent hover:bg-hover">⌕</button>
             </div>
 

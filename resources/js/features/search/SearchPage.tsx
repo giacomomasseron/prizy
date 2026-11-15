@@ -145,7 +145,7 @@ export default function SearchPage() {
 
     return (
         <>
-            <nav aria-label="Breadcrumb" style={{ height: 64, flexShrink: 0, display: 'flex', alignItems: 'center', gap: 10, padding: '0 24px 0 calc(16px + var(--nav-inset, 0px))' }}>
+            <nav aria-label="Breadcrumb" style={{ height: 64, flexShrink: 0, display: 'flex', alignItems: 'center', gap: 10, padding: '0 24px 0 16px' }}>
                 <Link to="/issues" className="text-fg2 hover:bg-hover" style={{ fontSize: 14, fontWeight: 600, padding: '5px 10px', borderRadius: 'var(--radius-pill)', textDecoration: 'none' }}>Issues</Link>
                 <span aria-hidden="true" style={{ color: 'var(--border2)', fontWeight: 700 }}>/</span>
                 <span aria-current="page" style={{ fontSize: 14, fontWeight: 700 }}>Advanced search</span>

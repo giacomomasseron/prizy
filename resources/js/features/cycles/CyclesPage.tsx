@@ -18,8 +18,8 @@ const STATE_TAG: Record<CycleState, { label: string; tone: string }> = {
     upcoming:  { label: 'Upcoming',  tone: 'var(--fg3)' },
     completed: { label: 'Completed', tone: 'var(--green)' },
 };
-/** Detail-page frame; the left pad clears the floating "Expand sidebar" button when the sidebar is hidden. */
-const frame: CSSProperties = { padding: '26px 30px 80px calc(30px + var(--nav-inset, 0px))', maxWidth: 960, boxSizing: 'border-box' };
+/** Detail-page frame. */
+const frame: CSSProperties = { padding: '26px 30px 80px', maxWidth: 960, boxSizing: 'border-box' };
 const card: CSSProperties = { border: 'var(--line) solid var(--border)', borderRadius: 'var(--radius-card)', background: 'var(--panel)', overflow: 'hidden' };
 
 export default function CyclesPage() {

@@ -98,11 +98,11 @@ describe('Today v2: the page', () => {
         expect(options.map((o) => o.textContent)).toEqual(['PRZ-A1Planned first', 'PRZ-B2Could fit']);
     });
 
-    it('fills the width, and its top clears the Menu button while the sidebar is hidden', async () => {
+    it('fills the width, and its top no longer makes room for a button', async () => {
         const { container } = renderToday();
         await screen.findByRole('heading', { name: 'Focus time planned' });
         const page = container.firstElementChild as HTMLElement;
         expect(page.style.maxWidth).toBe('');
-        expect(page.style.paddingTop).toBe('calc(44px + var(--nav-inset, 0px))');
+        expect(page.style.paddingTop).toBe('44px');
     });
 });

@@ -61,7 +61,7 @@ test('# in the add box links an issue: its reference goes in, and the to-do open
     await expect(page.getByText(text)).toHaveCount(0);
 });
 
-test('Today has its own left bar: « or [ hides it, and Menu » brings it back', async ({ page }) => {
+test('Today has its own left bar: « or [ hides it, and the tab on the left edge brings it back', async ({ page }) => {
     await page.goto('/today');
     const bar = page.getByRole('complementary', { name: 'Sidebar' });
     await expect(bar.getByRole('navigation', { name: 'Your work' }).getByRole('link', { name: /Today/ })).toHaveAttribute('aria-current', 'page');

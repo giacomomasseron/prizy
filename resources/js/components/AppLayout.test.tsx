@@ -65,26 +65,49 @@ describe('AppLayout sidebar', () => {
         expect(screen.queryByText('Support bridge')).toBeNull();
     });
 
-    it('collapses the sidebar and shows a re-open control', async () => {
-        const user = userEvent.setup();
-        renderLayout();
-        await user.click(await screen.findByRole('button', { name: 'Collapse sidebar' }));
-        expect(screen.queryByText('Workspace')).toBeNull();
-        expect(screen.getByRole('button', { name: 'Expand sidebar' })).toBeInTheDocument();
-        const expand = screen.getByRole('button', { name: 'Expand sidebar' }) as HTMLElement;
-        expect(expand.style.borderRadius).toBe('50%');
-        expect(expand.style.borderColor).toBe('');
-        expect(expand.className).toContain('border-border2');
-        expect(expand.className).toContain('hover:border-fg');
-    });
-
-    it('exposes --nav-inset on <main>: 0px expanded, 48px collapsed', async () => {
+    it('hides with « and comes back from a tab on the left edge, as the design', async () => {
         const user = userEvent.setup();
         const { container } = renderLayout();
-        const main = container.querySelector('main') as HTMLElement;
-        expect(main.style.getPropertyValue('--nav-inset')).toBe('0px');
-        await user.click(await screen.findByRole('button', { name: 'Collapse sidebar' }));
-        expect(main.style.getPropertyValue('--nav-inset')).toBe('48px');
+        const hide = await screen.findByRole('button', { name: 'Hide sidebar' });
+        expect(hide).toHaveAttribute('title', 'Hide sidebar ( [ )');
+        expect(hide).toHaveTextContent('«');
+        expect(hide.className).toContain('text-fg3');
+        expect(hide.className).toContain('hover:text-fg');
+        // « sits before the search button, as drawn.
+        expect(hide.compareDocumentPosition(screen.getByRole('button', { name: 'Search' })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+        await user.click(hide);
+        expect(screen.queryByText('Workspace')).toBeNull();
+        expect(localStorage.getItem('prizy-nav-hidden')).toBe('1');
+        const show = screen.getByRole('button', { name: 'Show sidebar' });
+        expect(show).toHaveAttribute('title', 'Show sidebar ( [ )');
+        expect(show).toHaveTextContent('›');
+        expect(show).toHaveFocus();
+        // A 22×72 tab, half-way down the left edge, flat against it.
+        expect(show.style.position).toBe('fixed');
+        expect(show.style.left).toBe('0px');
+        expect(show.style.top).toBe('50%');
+        expect(show.style.transform).toBe('translateY(-50%)');
+        expect(show.style.height).toBe('72px');
+        expect(show.style.borderRadius).toBe('0 14px 14px 0');
+        expect(show.style.borderLeftWidth).toBe('0px');
+        // Width and colours are classes, so hovering can widen it and turn it to ink.
+        expect(show.style.width).toBe('');
+        expect(show.style.background).toBe('');
+        expect(show.style.color).toBe('');
+        for (const cls of ['w-[22px]', 'hover:w-[30px]', 'bg-bg2', 'hover:bg-fg', 'text-fg2', 'hover:text-bg', 'border-border2', 'hover:border-fg']) {
+            expect(show.className.split(' '), cls).toContain(cls);
+        }
+        // Nothing floats over the top-left of the page any more, so pages no longer make room for it.
+        expect(screen.queryByRole('button', { name: 'Expand sidebar' })).toBeNull();
+        expect(screen.queryByRole('button', { name: /Menu/ })).toBeNull();
+        expect((container.querySelector('main') as HTMLElement).style.getPropertyValue('--nav-inset')).toBe('');
+
+        await user.click(show);
+        expect(await screen.findByText('Workspace')).toBeInTheDocument();
+        expect(localStorage.getItem('prizy-nav-hidden')).toBe('0');
+        expect(screen.getByRole('button', { name: 'Hide sidebar' })).toHaveFocus();
+        expect(screen.queryByRole('button', { name: 'Show sidebar' })).toBeNull();
     });
 
     it('renders workspace name "Prizy"', () => {
@@ -282,33 +305,33 @@ describe('Today v2: the left bar in the layout', () => {
         renderLayout('member', '/today');
         expect(await screen.findByRole('button', { name: 'Hide sidebar' })).toBeInTheDocument();
         expect(screen.getByRole('navigation', { name: 'Your work' })).toBeInTheDocument();
-        // The shared bar's own controls are not there.
-        expect(screen.queryByRole('button', { name: 'Collapse sidebar' })).toBeNull();
+        // The shared bar's own search button is not there.
         expect(screen.queryByRole('button', { name: 'Search' })).toBeNull();
         expect(screen.getByRole('complementary', { name: 'Sidebar' }).style.padding).toBe('18px 14px 14px');
     });
 
     it('keeps the global left bar off /today', async () => {
         renderLayout('member', '/issues');
-        expect(await screen.findByRole('button', { name: 'Collapse sidebar' })).toBeInTheDocument();
-        expect(screen.queryByRole('button', { name: 'Hide sidebar' })).toBeNull();
+        expect(await screen.findByRole('button', { name: 'Search' })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Hide sidebar' })).toBeInTheDocument();
         expect(screen.getByRole('complementary', { name: 'Sidebar' }).style.padding).toBe('18px 8px 12px');
     });
 
-    it('hides with « and comes back from the Menu » pill, and the choice is kept', async () => {
+    it('hides with « and comes back from the edge tab on Today too, and the choice is kept', async () => {
         const user = userEvent.setup();
         const { container } = renderLayout('member', '/today');
         await user.click(await screen.findByRole('button', { name: 'Hide sidebar' }));
 
         expect(screen.queryByRole('complementary', { name: 'Sidebar' })).toBeNull();
         expect(localStorage.getItem('prizy-nav-hidden')).toBe('1');
-        expect((container.querySelector('main') as HTMLElement).style.getPropertyValue('--nav-inset')).toBe('48px');
-        // Its name holds its visible label (WCAG 2.5.3), and focus moves to it, then back to «.
-        const show = screen.getByRole('button', { name: 'Menu, show sidebar' });
+        expect((container.querySelector('main') as HTMLElement).style.getPropertyValue('--nav-inset')).toBe('');
+        // The same tab as everywhere else (no Menu » pill over the date), and focus moves to it, then back to «.
+        const show = screen.getByRole('button', { name: 'Show sidebar' });
         expect(show).toHaveAttribute('title', 'Show sidebar ( [ )');
-        expect(show).toHaveTextContent('PMenu »');
+        expect(show).toHaveTextContent(/^›$/);
+        expect(show.style.top).toBe('50%');
         expect(show).toHaveFocus();
-        expect(screen.queryByRole('button', { name: 'Expand sidebar' })).toBeNull();
+        expect(screen.queryByRole('button', { name: /Menu/ })).toBeNull();
 
         await user.click(show);
         expect(screen.getByRole('navigation', { name: 'Your work' })).toBeInTheDocument();
@@ -359,11 +382,21 @@ describe('Today v2: the left bar in the layout', () => {
         expect(screen.getByRole('complementary', { name: 'Sidebar' })).toBeInTheDocument();
     });
 
-    it('leaves [ alone off Today', async () => {
+    it('toggles with [ off Today too, but not while typing', async () => {
         renderLayout('member', '/issues');
-        await screen.findByRole('button', { name: 'Collapse sidebar' });
+        await screen.findByRole('button', { name: 'Search' });
         (document.activeElement as HTMLElement | null)?.blur();
         fireEvent.keyDown(window, { key: '[' });
+        expect(screen.queryByRole('complementary', { name: 'Sidebar' })).toBeNull();
+        expect(screen.getByRole('button', { name: 'Show sidebar' })).toBeInTheDocument();
+        fireEvent.keyDown(window, { key: '[' });
         expect(screen.getByRole('complementary', { name: 'Sidebar' })).toBeInTheDocument();
+
+        const input = document.createElement('input');
+        document.body.appendChild(input);
+        input.focus();
+        fireEvent.keyDown(window, { key: '[' });
+        expect(screen.getByRole('complementary', { name: 'Sidebar' })).toBeInTheDocument();
+        document.body.removeChild(input);
     });
 });

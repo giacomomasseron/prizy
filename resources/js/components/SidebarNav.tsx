@@ -71,6 +71,26 @@ export function Caret({ open, color }: { open: boolean; color?: string }) {
     );
 }
 
+/** The « button's id: the layout puts the focus back on it when the edge tab brings the bar back. */
+export const HIDE_ID = 'sidebar-hide';
+
+/** « at the end of a bar's header: hides the bar. `[` does the same, and a tab on the left edge brings it back. */
+export function HideSidebarButton({ onHide }: { onHide: () => void }) {
+    return (
+        <button
+            type="button"
+            id={HIDE_ID}
+            aria-label="Hide sidebar"
+            title="Hide sidebar ( [ )"
+            onClick={onHide}
+            className="bg-transparent text-fg3 hover:bg-hover hover:text-fg"
+            style={{ marginLeft: 'auto', width: 30, height: 30, borderRadius: '50%', border: 'none', cursor: 'pointer', fontSize: 16, fontWeight: 700, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, padding: 0, fontFamily: 'inherit' }}
+        >
+            «
+        </button>
+    );
+}
+
 function stored<T>(key: string, fallback: T): T {
     try { const raw = localStorage.getItem(key); return raw === null ? fallback : JSON.parse(raw) as T; } catch { return fallback; }
 }

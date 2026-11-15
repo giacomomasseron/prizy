@@ -99,12 +99,12 @@ export default function SettingsLayout() {
                     display: 'flex', flexDirection: 'column',
                 }}
             >
-                {/* Back to app — the left margin clears the floating Expand-sidebar button when the main sidebar is collapsed */}
+                {/* Back to app */}
                 <button
                     type="button"
                     onClick={() => navigate('/')}
                     className="border-border2 bg-transparent text-fg2 hover:border-fg hover:text-fg"
-                    style={{ ...pillBtn, alignSelf: 'flex-start', margin: '14px 14px 10px calc(14px + var(--nav-inset, 0px))' }}
+                    style={{ ...pillBtn, alignSelf: 'flex-start', margin: '14px 14px 10px' }}
                 >
                     ← Back to app
                 </button>

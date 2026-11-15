@@ -103,12 +103,12 @@ describe('SettingsLayout', () => {
         expect(urls.some(u => u.includes('/teams'))).toBe(false);
     });
 
-    it('v2: the back button is an outlined pill that clears the collapsed-sidebar button', async () => {
+    it('v2: the back button is an outlined pill', async () => {
         renderLayout('member');
         const back = await screen.findByRole('button', { name: /Back to app/i });
         expect(back.className).toContain('hover:border-fg');
         expect(back.style.borderRadius).toBe('var(--radius-pill)');
-        expect(back.style.margin).toContain('var(--nav-inset, 0px)');
+        expect(back.style.margin).toBe('14px 14px 10px');
     });
 
     it('v2: nav rows use the shared sidebar row style and keep their names', async () => {
