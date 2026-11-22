@@ -1,4 +1,5 @@
 import { Link, Outlet, useLocation, useParams } from 'react-router-dom';
+import { SearchLink } from '../../components/SearchLink';
 import { ApiError } from '../../lib/apiClient';
 import { QueryState } from '../../components/ui/QueryState';
 import { useProject } from './hooks';
@@ -38,6 +39,7 @@ export default function ProjectWorkspace() {
                     </span>
                     <span aria-hidden="true" style={sep}>/</span>
                     <span style={{ fontSize: 14, fontWeight: 600, color: 'var(--fg2)', whiteSpace: 'nowrap' }}>{viewLabel(location.pathname)}</span>
+                    <span style={{ marginLeft: 'auto' }}><SearchLink /></span>
                 </div>
                 {/* Left-aligned with the bar (no auto margins). */}
                 <div style={{ maxWidth: 1120, width: '100%', boxSizing: 'border-box', padding: '22px 34px 80px' }}>

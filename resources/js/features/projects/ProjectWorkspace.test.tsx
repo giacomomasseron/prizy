@@ -23,6 +23,13 @@ describe('ProjectWorkspace', () => {
         // breadcrumb view label
         expect(screen.getByText('Issues')).toBeInTheDocument();
     });
+    it('ends the top bar with ⌕ to Advanced search', async () => {
+        renderWorkspace('/projects/p1/issues');
+        const search = await screen.findByRole('link', { name: 'Search' });
+        expect(search).toHaveAttribute('href', '/search');
+        expect(search.style.width).toBe('34px');
+        expect(search.parentElement!.style.marginLeft).toBe('auto');
+    });
     it('P7-C: names the Chat view in the breadcrumb', async () => {
         renderWorkspace('/projects/p1/chat');
         expect(await screen.findByText('CHAT VIEW')).toBeInTheDocument();

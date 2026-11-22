@@ -76,6 +76,13 @@ describe('IssueDetailPage', () => {
         expect(screen.getByText('Test Issue')).toBeInTheDocument();
     });
 
+    it('ends the top bar with ⌕ to Advanced search, after the star', () => {
+        render(<IssueDetailPage />, { wrapper: ({ children }) => wrapper(children) });
+        const search = screen.getByRole('link', { name: 'Search' });
+        expect(search).toHaveAttribute('href', '/search');
+        expect(search.previousElementSibling).toHaveTextContent(/star/i);
+    });
+
     it('shows properties panel with Status/Priority/Assignee rows', () => {
         render(<IssueDetailPage />, { wrapper: ({ children }) => wrapper(children) });
         expect(screen.getByText('Status')).toBeInTheDocument();

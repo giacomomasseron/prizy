@@ -24,6 +24,15 @@ beforeEach(() => {
 });
 
 describe('SearchPage', () => {
+    it('draws ⌕ at the right of the top bar as the current page (an ink ring), not as a link to itself', async () => {
+        wrap(<SearchPage />);
+        await screen.findByText('Fix login bug');
+        expect(screen.queryByRole('link', { name: 'Search' })).toBeNull();
+        const ring = screen.getByTitle('Search');
+        expect(ring).toHaveTextContent('⌕');
+        expect(ring.className).toContain('border-fg');
+        expect(ring.parentElement!.style.marginLeft).toBe('auto');
+    });
     it('browses results on load (empty query) and highlights the query match', async () => {
         wrap(<SearchPage />);
         expect(await screen.findByText('Fix login bug')).toBeInTheDocument();

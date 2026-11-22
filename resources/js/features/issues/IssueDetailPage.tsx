@@ -1,5 +1,6 @@
 import { useState, useRef } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { SearchLink } from '../../components/SearchLink';
 import {
     useIssue, useUpdateIssue,
     useComments, useAddComment, useActivities, useToggleReaction,
@@ -158,6 +159,7 @@ export default function IssueDetailPage() {
                 <span aria-hidden="true" style={{ color: 'var(--border2)', fontSize: 14 }}>/</span>
                 <span style={{ fontFamily: 'var(--font-mono)', fontSize: 13, color: 'var(--fg)' }}>{identifier}</span>
                 <StarButton issue={data} style={{ marginLeft: 'auto' }} />
+                <SearchLink />
             </div>
 
             {error && <p style={{ color: 'var(--red-ink)', fontSize: 13, margin: '0 34px 12px' }}>{error}</p>}
