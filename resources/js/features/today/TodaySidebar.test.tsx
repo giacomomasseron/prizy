@@ -298,7 +298,7 @@ describe('Today v2: the left bar', () => {
         expect(screen.queryByRole('link', { name: 'Unified Inbox' })).toBeNull();
     });
 
-    it('ends with you and your team, your account menu, and a round theme toggle', async () => {
+    it('ends with you and your team, your account menu, ⚙ to the settings, and a round theme toggle', async () => {
         const user = userEvent.setup();
         renderSidebar();
         expect(await screen.findByText('Alex Rivera')).toBeInTheDocument();
@@ -312,6 +312,9 @@ describe('Today v2: the left bar', () => {
         expect(screen.getByRole('menuitem', { name: 'Logout' })).toBeInTheDocument();
 
         const theme = screen.getByRole('button', { name: /switch to/i });
+        const settings = screen.getByRole('link', { name: 'Settings' });
+        expect(settings).toHaveAttribute('href', '/settings');
+        expect(settings.nextElementSibling).toBe(theme);
         expect(theme.style.borderRadius).toBe('50%');
         expect(theme.style.borderStyle).toBe('solid');
         expect(theme.className).toContain('border-border2');

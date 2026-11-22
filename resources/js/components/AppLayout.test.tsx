@@ -285,6 +285,15 @@ describe('AppLayout project sidebar swap', () => {
         expect(await screen.findByRole('link', { name: /All projects/ })).toBeInTheDocument();
         expect(screen.queryByText('My teams')).toBeNull(); // global nav hidden
     });
+    it('hides the project bar with its « and brings it back from the edge tab', async () => {
+        renderLayout('member', '/projects/p1/issues');
+        await screen.findByRole('link', { name: /All projects/ });
+        screen.getByRole('button', { name: 'Hide sidebar' }).click();
+        expect(await screen.findByRole('button', { name: 'Show sidebar' })).toHaveFocus();
+        expect(screen.queryByRole('complementary', { name: 'Sidebar' })).toBeNull();
+        screen.getByRole('button', { name: 'Show sidebar' }).click();
+        expect(await screen.findByRole('link', { name: /All projects/ })).toBeInTheDocument();
+    });
     it('shows the global nav on a non-project route', async () => {
         renderLayout('member', '/');
         expect(await screen.findByText('My teams')).toBeInTheDocument();
