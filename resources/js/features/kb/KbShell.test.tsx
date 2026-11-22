@@ -4,7 +4,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { KbShell } from './KbShell';
 import { KbHeader } from './KbHeader';
 
-vi.mock('../../auth/useAuth', () => ({ useMe: () => ({ data: { id: 'u1', name: 'Alex' } }) }));
+let meData: Record<string, unknown> = { id: 'u1', name: 'Alex' };
+vi.mock('../../auth/useAuth', () => ({ useMe: () => ({ data: meData }) }));
 
 function renderShell() {
     return render(
@@ -57,6 +58,21 @@ describe('KbHeader', () => {
         expect(help).toHaveAttribute('target', '_blank');
         expect(help.className).toContain('hover:text-accent');
         expect(screen.getByRole('button', { name: /Switch to (dark|light) theme/ })).toBeInTheDocument();
+    });
+
+    it('ends with ⌕ to Advanced search before the theme toggle, for those who can open it', () => {
+        meData = { id: 'u1', name: 'Alex', is_developer: true };
+        const { unmount } = renderShell();
+        const search = screen.getByRole('link', { name: 'Search' });
+        expect(search).toHaveAttribute('href', '/search');
+        expect(search.nextElementSibling).toBe(screen.getByRole('button', { name: /Switch to (dark|light) theme/ }));
+        expect(search.style.width).toBe('30px');
+        unmount();
+        // A support agent outside the tracker would land on a page they cannot open.
+        meData = { id: 'u1', name: 'Alex', is_developer: false };
+        renderShell();
+        expect(screen.queryByRole('link', { name: 'Search' })).toBeNull();
+        meData = { id: 'u1', name: 'Alex' };
     });
 
     it('G3b: the shell is not a second main landmark (the app layout owns main)', () => {

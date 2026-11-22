@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { QueryState } from '../../components/ui/QueryState';
 import { Link, useNavigate } from 'react-router-dom';
+import { SearchLink } from '../../components/SearchLink';
 import { useIssueSearch, type AdvancedSearchFilters } from './hooks';
 import { SearchFilterBuilder } from './SearchFilterBuilder';
 import { StatusIcon } from '../../components/ui/StatusIcon';
@@ -145,11 +146,14 @@ export default function SearchPage() {
 
     return (
         <>
-            <nav aria-label="Breadcrumb" style={{ height: 64, flexShrink: 0, display: 'flex', alignItems: 'center', gap: 10, padding: '0 24px 0 16px' }}>
-                <Link to="/issues" className="text-fg2 hover:bg-hover" style={{ fontSize: 14, fontWeight: 600, padding: '5px 10px', borderRadius: 'var(--radius-pill)', textDecoration: 'none' }}>Issues</Link>
-                <span aria-hidden="true" style={{ color: 'var(--border2)', fontWeight: 700 }}>/</span>
-                <span aria-current="page" style={{ fontSize: 14, fontWeight: 700 }}>Advanced search</span>
-            </nav>
+            <div style={{ height: 64, flexShrink: 0, display: 'flex', alignItems: 'center', padding: '0 24px 0 16px' }}>
+                <nav aria-label="Breadcrumb" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                    <Link to="/issues" className="text-fg2 hover:bg-hover" style={{ fontSize: 14, fontWeight: 600, padding: '5px 10px', borderRadius: 'var(--radius-pill)', textDecoration: 'none' }}>Issues</Link>
+                    <span aria-hidden="true" style={{ color: 'var(--border2)', fontWeight: 700 }}>/</span>
+                    <span aria-current="page" style={{ fontSize: 14, fontWeight: 700 }}>Advanced search</span>
+                </nav>
+                <span style={{ marginLeft: 'auto' }}><SearchLink current /></span>
+            </div>
             <div style={{ display: 'flex', gap: 24, padding: '18px 26px 80px', maxWidth: 1132, boxSizing: 'border-box' }}>
                 {/* Saved views sidebar */}
                 <aside aria-label="Saved views" style={{ width: 200, flexShrink: 0 }}>

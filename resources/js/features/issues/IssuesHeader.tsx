@@ -126,7 +126,7 @@ export function IssuesHeader({ view }: IssuesHeaderProps): JSX.Element {
                     <button
                         type="button"
                         onClick={handleSearch}
-                        // Icon-only pill (Workspace mockup). Not plain "Search": that is the sidebar's own search button.
+                        // Icon-only pill (Workspace mockup): opens ⌘K. Not plain "Search": that is the top bars' ⌕ link to Advanced search.
                         aria-label="Search ⌘K"
                         title="Search"
                         className="border-border bg-panel text-fg2 hover:border-fg"

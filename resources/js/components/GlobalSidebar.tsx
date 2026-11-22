@@ -56,8 +56,6 @@ export function GlobalSidebar({ onCollapse }: { onCollapse: () => void }) {
     const unreadCount = unread.data?.count ?? 0;
     const planCount = plan.data?.items.length ?? 0;
 
-    function openSearch() { window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true, bubbles: true })); }
-
     return (
         <>
             {/* Header */}
@@ -65,7 +63,6 @@ export function GlobalSidebar({ onCollapse }: { onCollapse: () => void }) {
                 <BrandMark />
                 <span style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 21, letterSpacing: '-.03em' }}>Prizy</span>
                 <HideSidebarButton onHide={onCollapse} />
-                <button type="button" title="Search (⌘K)" aria-label="Search" onClick={openSearch} style={{ border: 'none', color: 'var(--fg2)', width: 30, height: 30, borderRadius: '50%', cursor: 'pointer', fontSize: 16 }} className="bg-transparent hover:bg-hover">⌕</button>
             </div>
 
             {/* New issue */}

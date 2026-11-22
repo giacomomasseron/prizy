@@ -73,8 +73,8 @@ describe('AppLayout sidebar', () => {
         expect(hide).toHaveTextContent('«');
         expect(hide.className).toContain('text-fg3');
         expect(hide.className).toContain('hover:text-fg');
-        // « sits before the search button, as drawn.
-        expect(hide.compareDocumentPosition(screen.getByRole('button', { name: 'Search' })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        // The bar's header has no search button any more: ⌕ moved to the pages' top bars, as drawn.
+        expect(screen.queryByRole('button', { name: 'Search' })).toBeNull();
 
         await user.click(hide);
         expect(screen.queryByText('Workspace')).toBeNull();
@@ -314,14 +314,12 @@ describe('Today v2: the left bar in the layout', () => {
         renderLayout('member', '/today');
         expect(await screen.findByRole('button', { name: 'Hide sidebar' })).toBeInTheDocument();
         expect(screen.getByRole('navigation', { name: 'Your work' })).toBeInTheDocument();
-        // The shared bar's own search button is not there.
-        expect(screen.queryByRole('button', { name: 'Search' })).toBeNull();
         expect(screen.getByRole('complementary', { name: 'Sidebar' }).style.padding).toBe('18px 14px 14px');
     });
 
     it('keeps the global left bar off /today', async () => {
         renderLayout('member', '/issues');
-        expect(await screen.findByRole('button', { name: 'Search' })).toBeInTheDocument();
+        expect(await screen.findByText('My teams')).toBeInTheDocument();
         expect(screen.getByRole('button', { name: 'Hide sidebar' })).toBeInTheDocument();
         expect(screen.getByRole('complementary', { name: 'Sidebar' }).style.padding).toBe('18px 8px 12px');
     });
@@ -393,7 +391,7 @@ describe('Today v2: the left bar in the layout', () => {
 
     it('toggles with [ off Today too, but not while typing', async () => {
         renderLayout('member', '/issues');
-        await screen.findByRole('button', { name: 'Search' });
+        await screen.findByRole('button', { name: 'Hide sidebar' });
         (document.activeElement as HTMLElement | null)?.blur();
         fireEvent.keyDown(window, { key: '[' });
         expect(screen.queryByRole('complementary', { name: 'Sidebar' })).toBeNull();
