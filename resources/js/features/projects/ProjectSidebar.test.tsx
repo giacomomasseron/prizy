@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ProjectSidebar } from './ProjectSidebar';
 
 function j(b: unknown, s = 200) { return new Response(JSON.stringify(b), { status: s, headers: { 'Content-Type': 'application/json' } }); }
-function renderSidebar(path = '/projects/p1/issues', messagesCount: number | null = 7) {
+function renderSidebar(path = '/projects/p1/issues', messagesCount: number | null = 7, onHide = () => {}) {
     vi.stubGlobal('fetch', vi.fn(async (url: string) => {
         if (url.includes('/members')) return j({ data: [] });
         if (url.includes('/me')) return j({ data: { id: 'u1', workspace_id: 'w1', name: 'Alex', email: 'a@e.com', admin_level: 'member', is_developer: false, is_agent: false, email_digest_frequency: 'off' } });
@@ -17,11 +17,22 @@ function renderSidebar(path = '/projects/p1/issues', messagesCount: number | nul
         return j({ data: {} });
     }));
     const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-    return render(<QueryClientProvider client={qc}><MemoryRouter initialEntries={[path]}><Routes><Route path="/projects/:id/*" element={<ProjectSidebar projectId="p1" />} /></Routes></MemoryRouter></QueryClientProvider>);
+    return render(<QueryClientProvider client={qc}><MemoryRouter initialEntries={[path]}><Routes><Route path="/projects/:id/*" element={<ProjectSidebar projectId="p1" onHide={onHide} />} /></Routes></MemoryRouter></QueryClientProvider>);
 }
 
 describe('ProjectSidebar', () => {
     afterEach(() => vi.unstubAllGlobals());
+    it('puts « (hide the bar, [ shortcut) on the row of ← All projects, at its right end', async () => {
+        const onHide = vi.fn();
+        renderSidebar('/projects/p1/issues', 7, onHide);
+        const back = await screen.findByRole('link', { name: /All projects/ });
+        const hide = screen.getByRole('button', { name: 'Hide sidebar' });
+        expect(hide).toHaveAttribute('title', 'Hide sidebar ( [ )');
+        expect(hide.parentElement).toBe(back.parentElement);
+        expect(hide.style.marginLeft).toBe('auto');
+        hide.click();
+        expect(onHide).toHaveBeenCalledOnce();
+    });
     it('renders the five sub-nav links', async () => {
         renderSidebar();
         for (const label of ['Overview', 'Chat', 'Issues', 'Cycles', 'Roadmap']) {

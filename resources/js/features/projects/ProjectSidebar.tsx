@@ -2,11 +2,12 @@ import { Link, NavLink } from 'react-router-dom';
 import { useProject, useProjects, useMilestones } from './hooks';
 import { useIssues } from '../issues/hooks';
 import { SidebarFooter } from '../../components/SidebarFooter';
+import { HideSidebarButton } from '../../components/SidebarNav';
 import { NAV_ROW_HOVER, countStyle, navRow, sectionLabel } from '../../components/sidebarStyles';
 import { PROJECT_STATUS } from './projectStatus';
 import { ProjectBadge } from './ProjectBadge';
 
-export function ProjectSidebar({ projectId }: { projectId: string }) {
+export function ProjectSidebar({ projectId, onHide }: { projectId: string; onHide: () => void }) {
     const project = useProject(projectId);
     const projects = useProjects();
     const issuesQ = useIssues({ project_id: projectId });
@@ -18,13 +19,16 @@ export function ProjectSidebar({ projectId }: { projectId: string }) {
 
     return (
         <>
-            <Link
-                to="/projects"
-                className="border-border2 text-fg2 hover:border-fg hover:text-fg"
-                style={{ display: 'inline-flex', alignItems: 'center', gap: 7, alignSelf: 'flex-start', margin: '0 6px 10px', padding: '6px 12px', borderRadius: 'var(--radius-pill)', borderWidth: 'var(--line)', borderStyle: 'solid', fontSize: 13, fontWeight: 700, textDecoration: 'none' }}
-            >
-                <span aria-hidden="true">←</span> All projects
-            </Link>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, margin: '0 6px 10px' }}>
+                <Link
+                    to="/projects"
+                    className="border-border2 text-fg2 hover:border-fg hover:text-fg"
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '6px 12px', borderRadius: 'var(--radius-pill)', borderWidth: 'var(--line)', borderStyle: 'solid', fontSize: 13, fontWeight: 700, textDecoration: 'none' }}
+                >
+                    <span aria-hidden="true">←</span> All projects
+                </Link>
+                <HideSidebarButton onHide={onHide} />
+            </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '8px 12px 16px' }}>
                 <ProjectBadge name={p?.name ?? ''} color={p?.color} size={36} />

@@ -6,6 +6,8 @@ import { useWorkspaceMembers } from '../members/workspaceHooks';
 import { useTeams } from '../teams/hooks';
 import { ThemeToggle } from '../../components/ui/ThemeToggle';
 import { BrandMark } from '../../components/ui/BrandMark';
+import { HideSidebarButton } from '../../components/SidebarNav';
+import { useSidebarToggle } from '../../components/useSidebarToggle';
 import { NAV_ROW_HOVER, countStyle, navRow, sectionLabel } from '../../components/sidebarStyles';
 import { emptyState } from '../projects/projectStyles';
 import { pageFrame, pageTitle, pillBtn } from './settingsStyles';
@@ -67,6 +69,7 @@ export function RequireManage({ children }: { children: ReactElement }) {
 export default function SettingsLayout() {
     const me = useMe();
     const navigate = useNavigate();
+    const { hidden, hide, edgeTab } = useSidebarToggle();
     const canManage = ['owner', 'admin'].includes(me.data?.admin_level ?? '');
     const canDevelop = canDevelopFor(me.data);
     // Both rows link to pages a workspace with the module switched off answers 404 on.
@@ -91,7 +94,7 @@ export default function SettingsLayout() {
     return (
         <div style={{ display: 'flex', height: '100vh', overflow: 'hidden', background: 'var(--bg)', color: 'var(--fg)' }}>
             {/* Left sidebar */}
-            <div
+            {!hidden && <div
                 style={{
                     width: 240, flexShrink: 0,
                     background: 'var(--bg2)',
@@ -99,15 +102,18 @@ export default function SettingsLayout() {
                     display: 'flex', flexDirection: 'column',
                 }}
             >
-                {/* Back to app */}
-                <button
-                    type="button"
-                    onClick={() => navigate('/')}
-                    className="border-border2 bg-transparent text-fg2 hover:border-fg hover:text-fg"
-                    style={{ ...pillBtn, alignSelf: 'flex-start', margin: '14px 14px 10px' }}
-                >
-                    ← Back to app
-                </button>
+                {/* Back to app, and « */}
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, margin: '14px 14px 10px' }}>
+                    <button
+                        type="button"
+                        onClick={() => navigate('/')}
+                        className="border-border2 bg-transparent text-fg2 hover:border-fg hover:text-fg"
+                        style={pillBtn}
+                    >
+                        ← Back to app
+                    </button>
+                    <HideSidebarButton onHide={hide} />
+                </div>
 
                 <div style={{ ...sectionLabel, padding: '8px 18px 6px' }}>Workspace settings</div>
 
@@ -144,7 +150,8 @@ export default function SettingsLayout() {
                     <span style={{ fontSize: 12.5, fontWeight: 600, flex: 1 }}>Prizy</span>
                     <ThemeToggle />
                 </div>
-            </div>
+            </div>}
+            {edgeTab}
 
             {/* Right content area */}
             <div style={{ flex: 1, overflow: 'auto' }}>

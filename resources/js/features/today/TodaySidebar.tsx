@@ -6,6 +6,7 @@ import { HideSidebarButton, MyProjects, MyTeams, NAV_COLUMN, NavIcon, type NavIc
 import { BrandMark } from '../../components/ui/BrandMark';
 import { ThemeToggle } from '../../components/ui/ThemeToggle';
 import { UserMenu } from '../../components/UserMenu';
+import { SettingsLink } from '../../components/SidebarFooter';
 import { hiBadge } from '../../components/sidebarStyles';
 import { useIssueDrawers } from '../issues/useIssueDrawers';
 import { useUnreadCount } from '../notifications/hooks';
@@ -113,6 +114,7 @@ export function TodaySidebar({ onHide }: { onHide: () => void }) {
 
             <div style={{ flexShrink: 0, padding: '12px 0 0', display: 'flex', alignItems: 'center', gap: 10 }}>
                 <UserMenu subtitle={team?.name ?? 'Prizy workspace'} />
+                <SettingsLink />
                 <ThemeToggle variant="outlined" />
             </div>
         </>

@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -42,7 +42,7 @@ function renderLayout(adminLevel: string, initialPath = '/settings/general', isA
 }
 
 describe('SettingsLayout', () => {
-    afterEach(() => vi.unstubAllGlobals());
+    afterEach(() => { vi.unstubAllGlobals(); localStorage.clear(); });
 
     it('always shows the General nav item', async () => {
         renderLayout('member');
@@ -108,7 +108,25 @@ describe('SettingsLayout', () => {
         const back = await screen.findByRole('button', { name: /Back to app/i });
         expect(back.className).toContain('hover:border-fg');
         expect(back.style.borderRadius).toBe('var(--radius-pill)');
-        expect(back.style.margin).toBe('14px 14px 10px');
+        expect(back.parentElement!.style.margin).toBe('14px 14px 10px');
+    });
+
+    it('hides with « beside Back to app, comes back from the tab on the left edge, and toggles with [', async () => {
+        renderLayout('member');
+        const back = await screen.findByRole('button', { name: /Back to app/i });
+        const hide = screen.getByRole('button', { name: 'Hide sidebar' });
+        expect(hide.parentElement).toBe(back.parentElement);
+        hide.click();
+        expect(await screen.findByRole('button', { name: 'Show sidebar' })).toHaveFocus();
+        expect(screen.queryByRole('navigation', { name: 'Settings' })).toBeNull();
+        expect(localStorage.getItem('prizy-nav-hidden')).toBe('1');
+        screen.getByRole('button', { name: 'Show sidebar' }).click();
+        expect(await screen.findByRole('navigation', { name: 'Settings' })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Hide sidebar' })).toHaveFocus();
+        fireEvent.keyDown(window, { key: '[' });
+        expect(screen.queryByRole('navigation', { name: 'Settings' })).toBeNull();
+        fireEvent.keyDown(window, { key: '[' });
+        expect(screen.getByRole('navigation', { name: 'Settings' })).toBeInTheDocument();
     });
 
     it('v2: nav rows use the shared sidebar row style and keep their names', async () => {
