@@ -7,6 +7,13 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/giacomomasseron/prizy/releases"><img src="https://img.shields.io/github/v/release/giacomomasseron/prizy?style=flat-square" alt="Latest release"></a>
+  <a href="https://github.com/giacomomasseron/prizy/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://img.shields.io/github/actions/workflow/status/giacomomasseron/prizy/ci.yml?branch=main&amp;label=CI&amp;style=flat-square" alt="CI status"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/giacomomasseron/prizy?style=flat-square" alt="License: MIT"></a>
+  <a href="https://github.com/giacomomasseron/prizy/stargazers"><img src="https://img.shields.io/github/stars/giacomomasseron/prizy?style=flat-square" alt="GitHub stars"></a>
+</p>
+
+<p align="center">
   <a href="https://prizy.dev"><strong>Website</strong></a> ·
   <a href="https://docs.prizy.dev/"><strong>Documentation</strong></a> ·
   <a href="#self-hosting">Self-host for free</a> ·
