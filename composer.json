@@ -1,9 +1,9 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "giacomomasseron/prizy",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
-    "keywords": ["laravel", "framework"],
+    "description": "Linear + Zendesk, together in one workspace: an issue tracker and a helpdesk sharing one set of people, one permission model and one source of truth.",
+    "keywords": ["issue-tracker", "helpdesk", "laravel"],
     "license": "MIT",
     "require": {
         "php": "^8.3",
