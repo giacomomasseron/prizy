@@ -11,6 +11,7 @@
   <a href="https://github.com/giacomomasseron/prizy/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://img.shields.io/github/actions/workflow/status/giacomomasseron/prizy/ci.yml?branch=main&amp;label=CI&amp;style=flat-square" alt="CI status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/giacomomasseron/prizy?style=flat-square" alt="License: MIT"></a>
   <a href="https://github.com/giacomomasseron/prizy/stargazers"><img src="https://img.shields.io/github/stars/giacomomasseron/prizy?style=flat-square" alt="GitHub stars"></a>
+  <a href="https://packagist.org/packages/giacomomasseron/prizy"><img src="https://img.shields.io/packagist/dt/giacomomasseron/prizy?style=flat-square" alt="Total downloads"></a>
 </p>
 
 <p align="center">
